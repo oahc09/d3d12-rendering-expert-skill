@@ -1,0 +1,372 @@
+[
+  {
+    "name": "ID3D12Object",
+    "line": 57,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12DeviceChild",
+    "line": 64,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12RootSignature",
+    "line": 71,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12RootSignatureDeserializer",
+    "line": 78,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12VersionedRootSignatureDeserializer",
+    "line": 85,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Pageable",
+    "line": 92,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Heap",
+    "line": 99,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Resource",
+    "line": 106,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12CommandAllocator",
+    "line": 113,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Fence",
+    "line": 120,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Fence1",
+    "line": 127,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12PipelineState",
+    "line": 134,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12DescriptorHeap",
+    "line": 141,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12QueryHeap",
+    "line": 148,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12CommandSignature",
+    "line": 155,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12CommandList",
+    "line": 162,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12GraphicsCommandList",
+    "line": 169,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12GraphicsCommandList1",
+    "line": 176,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12GraphicsCommandList2",
+    "line": 183,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12CommandQueue",
+    "line": 190,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Device",
+    "line": 197,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12PipelineLibrary",
+    "line": 204,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12PipelineLibrary1",
+    "line": 211,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Device1",
+    "line": 218,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Device2",
+    "line": 225,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Device3",
+    "line": 232,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12ProtectedSession",
+    "line": 239,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12ProtectedResourceSession",
+    "line": 246,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Device4",
+    "line": 253,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12LifetimeOwner",
+    "line": 260,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12SwapChainAssistant",
+    "line": 267,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12LifetimeTracker",
+    "line": 274,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12StateObject",
+    "line": 281,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12StateObjectProperties",
+    "line": 288,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12StateObjectProperties1",
+    "line": 295,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12WorkGraphProperties",
+    "line": 302,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Device5",
+    "line": 309,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12DeviceRemovedExtendedDataSettings",
+    "line": 316,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12DeviceRemovedExtendedDataSettings1",
+    "line": 323,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12DeviceRemovedExtendedDataSettings2",
+    "line": 330,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12DeviceRemovedExtendedData",
+    "line": 337,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12DeviceRemovedExtendedData1",
+    "line": 344,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12DeviceRemovedExtendedData2",
+    "line": 351,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Device6",
+    "line": 358,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12ProtectedResourceSession1",
+    "line": 365,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Device7",
+    "line": 372,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Device8",
+    "line": 379,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Resource1",
+    "line": 386,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Resource2",
+    "line": 393,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Heap1",
+    "line": 400,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12GraphicsCommandList3",
+    "line": 407,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12MetaCommand",
+    "line": 414,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12GraphicsCommandList4",
+    "line": 421,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12ShaderCacheSession",
+    "line": 428,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Device9",
+    "line": 435,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Device10",
+    "line": 442,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Device11",
+    "line": 449,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Device12",
+    "line": 456,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Device13",
+    "line": 463,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Device14",
+    "line": 470,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12VirtualizationGuestDevice",
+    "line": 477,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12Tools",
+    "line": 484,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12SDKConfiguration",
+    "line": 491,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12SDKConfiguration1",
+    "line": 498,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12DeviceFactory",
+    "line": 505,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12DeviceConfiguration",
+    "line": 512,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12DeviceConfiguration1",
+    "line": 519,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12GraphicsCommandList5",
+    "line": 526,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12GraphicsCommandList6",
+    "line": 533,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12GraphicsCommandList7",
+    "line": 540,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12GraphicsCommandList8",
+    "line": 547,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12GraphicsCommandList9",
+    "line": 554,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12GraphicsCommandList10",
+    "line": 561,
+    "kind": "interface-forward-declaration"
+  },
+  {
+    "name": "ID3D12GBVDiagnostics",
+    "line": 568,
+    "kind": "interface-forward-declaration"
+  }
+]

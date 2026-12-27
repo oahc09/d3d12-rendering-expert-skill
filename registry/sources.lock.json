@@ -1,0 +1,23 @@
+{
+  "header": {
+    "repo": "microsoft/DirectX-Headers",
+    "tag": "v1.614.1",
+    "commit": "48a762973271c5a75869946bf1fdbc489a628a5c",
+    "path": "include/directx/d3d12.h",
+    "blob": "6e79c24710ea4fd31e09d2ade347f0073788e5ce",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/DirectX-Headers/blob/48a762973271c5a75869946bf1fdbc489a628a5c/include/directx/d3d12.h"
+  },
+  "templates": [
+    {
+      "repo": "oahc09/vulkan-rendering-expert-skill",
+      "commit": "bcc1387f2f5884ffee5a4c3737dbdd1cb2236e0d",
+      "path": "SKILL.md"
+    },
+    {
+      "repo": "oahc09/gles-rendering-expert-skill",
+      "commit": "6d5cd9870a6d49df11c10b25b8e7bf6dc2b3ac19",
+      "path": "SKILL.md"
+    }
+  ]
+}
