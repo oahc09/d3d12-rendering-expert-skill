@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema",
+    "events"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2048,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "queue",
+          "op"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "queue": {
+            "type": "string",
+            "minLength": 1
+          },
+          "op": {
+            "enum": [
+              "wait",
+              "signal",
+              "access"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mode": {
+            "enum": [
+              "read",
+              "write"
+            ]
+          },
+          "fence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 18446744073709551615
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "op": {
+                  "const": "access"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "resource",
+                "mode"
+              ]
+            },
+            "else": {
+              "required": [
+                "fence",
+                "value"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

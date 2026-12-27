@@ -1,0 +1,119 @@
+[
+  {
+    "id": "diagnosis",
+    "title": "诊断",
+    "keywords": [
+      "花屏",
+      "黑屏",
+      "崩溃",
+      "错误",
+      "诊断",
+      "闪烁",
+      "hang",
+      "crash",
+      "corrupt",
+      "flicker",
+      "black",
+      "debug",
+      "diagnose"
+    ],
+    "guidance": "先确认帧是否提交、队列是否能前进，再定位错误。保留首条有效消息和提交范围；DRED 的最后一条记录不是根因。",
+    "anchor": "diagnosis"
+  },
+  {
+    "id": "migration",
+    "title": "迁移",
+    "keywords": [
+      "迁移",
+      "移植",
+      "migration",
+      "porting",
+      "migrate"
+    ],
+    "guidance": "先写清源 API 的所有权和同步假设；映射到 D3D12 后分别验证状态、队列和生命周期，不能逐名翻译。",
+    "anchor": "migration"
+  },
+  {
+    "id": "performance",
+    "title": "性能",
+    "keywords": [
+      "性能",
+      "性能瓶颈",
+      "profiling",
+      "optimize",
+      "performance",
+      "bandwidth",
+      "延迟",
+      "带宽"
+    ],
+    "guidance": "记录同场景、分辨率、适配器、可重复帧序列和测量窗口；区分 CPU 提交耗时和 GPU 执行时间。",
+    "anchor": "performance"
+  },
+  {
+    "id": "architecture",
+    "title": "架构",
+    "keywords": [
+      "架构",
+      "rendergraph",
+      "architecture",
+      "设计",
+      "资源池"
+    ],
+    "guidance": "先画出队列、帧上下文与所有权，区分暂态和持久资源，记录两条方案的测量方法和回退。",
+    "anchor": "architecture"
+  },
+  {
+    "id": "api",
+    "title": "接口",
+    "keywords": [
+      "api",
+      "interface",
+      "接口",
+      "id3d12",
+      "enum"
+    ],
+    "guidance": "查询固定版本头文件中的精确符号。声明存在不代表运行机器支持，应在原生设备查询对应功能。",
+    "anchor": "api"
+  },
+  {
+    "id": "implementation",
+    "title": "实现",
+    "keywords": [
+      "实现",
+      "初始化",
+      "示例",
+      "实现代码",
+      "implement",
+      "create",
+      "shader",
+      "triangle"
+    ],
+    "guidance": "先用单 Direct 队列与有界帧上下文。录制、提交、信号、完成、回收是不同事件。",
+    "anchor": "implementation"
+  },
+  {
+    "id": "case",
+    "title": "案例",
+    "keywords": [
+      "案例",
+      "复盘",
+      "case",
+      "study"
+    ],
+    "guidance": "案例应保留现象、首个分歧、修正和同条件复验，结论只适用于已测适配器/驱动。",
+    "anchor": "case"
+  },
+  {
+    "id": "concept",
+    "title": "概念",
+    "keywords": [
+      "概念",
+      "什么",
+      "区别",
+      "concept",
+      "explain"
+    ],
+    "guidance": "先区分设备对象、资源状态、执行依赖和完成值。队列顺序不是跨队列顺序，状态转换也不能代替队列等待。",
+    "anchor": "concept"
+  }
+]

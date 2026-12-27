@@ -1,0 +1,17 @@
+{
+  "name": "d3d12-rendering-expert-skill",
+  "version": "1.0.0-dev.1",
+  "release": "not-accepted",
+  "offline": {
+    "python": ">=3.9"
+  },
+  "target": {
+    "os": "Windows 10/11 x64",
+    "language": "C++17, HLSL",
+    "verifiedHardware": []
+  },
+  "blocked": [
+    "Windows SDK/MSVC/DXC/CMake/Agility SDK interoperability",
+    "Windows and hardware runtime acceptance"
+  ]
+}

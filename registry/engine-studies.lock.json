@@ -1,0 +1,92 @@
+[
+  {
+    "id": "mini",
+    "title": "命令分配器回收",
+    "repo": "microsoft/DirectX-Graphics-Samples",
+    "commit": "6cbc15a09be3cfda26a02791e9f9321ba5e62b4e",
+    "path": "MiniEngine/Core/CommandContext.cpp",
+    "blob": "afe55abef92d29f1d20b91d1dd3e807c2604fb5f",
+    "first": 132,
+    "last": 151,
+    "url": "https://github.com/microsoft/DirectX-Graphics-Samples/blob/6cbc15a09be3cfda26a02791e9f9321ba5e62b4e/MiniEngine/Core/CommandContext.cpp#L132-L151",
+    "license": {
+      "path": "LICENSE",
+      "blob": "b8b569d7746d98d07183806fb4af673fca6dfb57"
+    }
+  },
+  {
+    "id": "memory",
+    "title": "分配预算不是显存容量",
+    "repo": "GPUOpen-LibrariesAndSDKs/D3D12MemoryAllocator",
+    "commit": "effc7adce42a12b4fec956826baaff19d7e26b19",
+    "path": "src/D3D12MemAlloc.cpp",
+    "blob": "b2426b51fd1f48af153bb65698388747619689d2",
+    "first": 8346,
+    "last": 8351,
+    "url": "https://github.com/GPUOpen-LibrariesAndSDKs/D3D12MemoryAllocator/blob/effc7adce42a12b4fec956826baaff19d7e26b19/src/D3D12MemAlloc.cpp#L8346-L8351",
+    "license": {
+      "path": "LICENSE.txt",
+      "blob": "3d5a69a6f5695507ecc9c412c783ca60572bf878"
+    }
+  },
+  {
+    "id": "nvrhi",
+    "title": "关闭列表前提交状态恢复",
+    "repo": "NVIDIA-RTX/NVRHI",
+    "commit": "648f745142a929a1a61c91799a3be1f6969bbcf8",
+    "path": "src/d3d12/d3d12-commandlist.cpp",
+    "blob": "94b04fe6f8bbae14320384526c80265953e30a3d",
+    "first": 321,
+    "last": 334,
+    "url": "https://github.com/NVIDIA-RTX/NVRHI/blob/648f745142a929a1a61c91799a3be1f6969bbcf8/src/d3d12/d3d12-commandlist.cpp#L321-L334",
+    "license": {
+      "path": "LICENSE.txt",
+      "blob": "2014a48329aca82bbd0e288ad702f7d24635f0e5"
+    }
+  },
+  {
+    "id": "diligent",
+    "title": "资源绑定与状态转换是两回事",
+    "repo": "DiligentGraphics/DiligentCore",
+    "commit": "ab0a6e9b75b36e63bda103871cd5e983701ddd38",
+    "path": "Graphics/GraphicsEngineD3D12/src/DeviceContextD3D12Impl.cpp",
+    "blob": "9c908343783d2a712496fb10eb4ae683127f3fe2",
+    "first": 466,
+    "last": 484,
+    "url": "https://github.com/DiligentGraphics/DiligentCore/blob/ab0a6e9b75b36e63bda103871cd5e983701ddd38/Graphics/GraphicsEngineD3D12/src/DeviceContextD3D12Impl.cpp#L466-L484",
+    "license": {
+      "path": "License.txt",
+      "blob": "d9a10c0d8e868ebf8da0b3dc95bb0be634c34bfe"
+    }
+  },
+  {
+    "id": "forge",
+    "title": "上传收尾区分内存模型",
+    "repo": "ConfettiFX/The-Forge",
+    "commit": "8c368427e83831b380bfd75a785f8a9d01d81e03",
+    "path": "Common_3/Resources/ResourceLoader/ResourceLoader.cpp",
+    "blob": "bbe32f7fc626a53252f100c2be1551924ccd9db4",
+    "first": 3688,
+    "last": 3701,
+    "url": "https://github.com/ConfettiFX/The-Forge/blob/8c368427e83831b380bfd75a785f8a9d01d81e03/Common_3/Resources/ResourceLoader/ResourceLoader.cpp#L3688-L3701",
+    "license": {
+      "path": "LICENSE",
+      "blob": "8185bab364cd74997567922da95239283f15a163"
+    }
+  },
+  {
+    "id": "wicked",
+    "title": "时域首帧显式初始化",
+    "repo": "turanszkij/WickedEngine",
+    "commit": "259128d7ac4451cf18bc42bb6149b53ac97bad21",
+    "path": "WickedEngine/wiRenderer.cpp",
+    "blob": "32064f2964569763e2635672930ada7cd02af5d2",
+    "first": 17637,
+    "last": 17658,
+    "url": "https://github.com/turanszkij/WickedEngine/blob/259128d7ac4451cf18bc42bb6149b53ac97bad21/WickedEngine/wiRenderer.cpp#L17637-L17658",
+    "license": {
+      "path": "LICENSE.txt",
+      "blob": "58e05c35ecd234a8d46336131a2bf2f3d1ec6b03"
+    }
+  }
+]

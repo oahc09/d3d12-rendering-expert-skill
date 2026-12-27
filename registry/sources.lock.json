@@ -1,0 +1,40 @@
+{
+  "header": {
+    "repo": "microsoft/DirectX-Headers",
+    "tag": "v1.614.1",
+    "commit": "48a762973271c5a75869946bf1fdbc489a628a5c",
+    "path": "include/directx/d3d12.h",
+    "blob": "6e79c24710ea4fd31e09d2ade347f0073788e5ce",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/DirectX-Headers/blob/48a762973271c5a75869946bf1fdbc489a628a5c/include/directx/d3d12.h"
+  },
+  "templates": [
+    {
+      "repo": "oahc09/vulkan-rendering-expert-skill",
+      "commit": "bcc1387f2f5884ffee5a4c3737dbdd1cb2236e0d",
+      "path": "SKILL.md"
+    },
+    {
+      "repo": "oahc09/gles-rendering-expert-skill",
+      "commit": "6d5cd9870a6d49df11c10b25b8e7bf6dc2b3ac19",
+      "path": "SKILL.md"
+    }
+  ],
+  "layers": {
+    "repo": "microsoft/DirectX-Headers",
+    "tag": "v1.614.1",
+    "commit": "48a762973271c5a75869946bf1fdbc489a628a5c",
+    "path": "include/directx/d3d12sdklayers.h",
+    "blob": "8d96be6b13589fc0ece930cef9a17d10acfd2a49",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/DirectX-Headers/blob/48a762973271c5a75869946bf1fdbc489a628a5c/include/directx/d3d12sdklayers.h"
+  },
+  "dxc": {
+    "repo": "microsoft/DirectXShaderCompiler",
+    "tag": "v1.8.2407",
+    "testedArtifact": "linux_dxc_2024_07_31.x86_64.tar.gz",
+    "url": "https://github.com/microsoft/DirectXShaderCompiler/releases/download/v1.8.2407/linux_dxc_2024_07_31.x86_64.tar.gz",
+    "downloadedSha256": "b58725ac191df0686994fb9d54d27ee8dd3f180b023d562733112a499ea1195c",
+    "target": "Linux x86-64 standalone DXIL compilation; not Windows native acceptance"
+  }
+}
