@@ -1,0 +1,32 @@
+[
+  {
+    "name": "D3D12_MESSAGE_ID_COMMAND_LIST_DRAW_ROOT_SIGNATURE_NOT_SET",
+    "value": 200,
+    "line": 2474
+  },
+  {
+    "name": "D3D12_MESSAGE_ID_RESOURCE_BARRIER_BEFORE_AFTER_MISMATCH",
+    "value": 527,
+    "line": 2562
+  },
+  {
+    "name": "D3D12_MESSAGE_ID_COMMAND_LIST_CLOSED",
+    "value": 547,
+    "line": 2580
+  },
+  {
+    "name": "D3D12_MESSAGE_ID_COMMAND_ALLOCATOR_SYNC",
+    "value": 552,
+    "line": 2582
+  },
+  {
+    "name": "D3D12_MESSAGE_ID_RESOURCE_BARRIER_MISMATCHING_COMMAND_LIST_TYPE",
+    "value": 990,
+    "line": 2923
+  },
+  {
+    "name": "D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_RESOURCE_STATE_IMPRECISE",
+    "value": 1044,
+    "line": 2974
+  }
+]

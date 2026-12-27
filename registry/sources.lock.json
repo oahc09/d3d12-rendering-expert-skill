@@ -19,5 +19,14 @@
       "commit": "6d5cd9870a6d49df11c10b25b8e7bf6dc2b3ac19",
       "path": "SKILL.md"
     }
-  ]
+  ],
+  "layers": {
+    "repo": "microsoft/DirectX-Headers",
+    "tag": "v1.614.1",
+    "commit": "48a762973271c5a75869946bf1fdbc489a628a5c",
+    "path": "include/directx/d3d12sdklayers.h",
+    "blob": "8d96be6b13589fc0ece930cef9a17d10acfd2a49",
+    "license": "MIT",
+    "url": "https://github.com/microsoft/DirectX-Headers/blob/48a762973271c5a75869946bf1fdbc489a628a5c/include/directx/d3d12sdklayers.h"
+  }
 }

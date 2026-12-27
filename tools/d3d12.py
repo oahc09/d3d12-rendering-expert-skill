@@ -43,14 +43,27 @@ def validate():
 def main():
     p=argparse.ArgumentParser()
     commands=p.add_subparsers(dest="cmd",required=True)
-    for cmd in ("route","api"):
+    for cmd in ("route","api","feature"):
         commands.add_parser(cmd).add_argument("query")
     commands.add_parser("analyze-state").add_argument("trace",type=Path)
-    commands.add_parser("verify-header").add_argument("header",type=Path)
+    v=commands.add_parser("verify-header")
+    v.add_argument("header",type=Path)
+    v.add_argument("--layers",type=Path)
+    commands.add_parser("diagnose").add_argument("log",type=Path)
     for cmd in ("validate","doctor"):
         commands.add_parser(cmd)
     a=p.parse_args()
     if a.cmd=="validate": out=validate()
+    elif a.cmd=="feature":
+        row=next((x for x in read("registry/feature-matrix.json") if x["id"].casefold()==a.query.casefold()),None)
+        out=dict(row,status="QUERY_REQUIRED",runtimeSupport="UNKNOWN",source=read("registry/sources.lock.json")["header"]["url"]+"#L"+str(row["line"])) if row else {"status":"UNKNOWN","feature":a.query}
+    elif a.cmd=="diagnose":
+        from collections import Counter
+        names={r["name"]:r for r in read("registry/message-ids.json")}
+        try:
+            counts=Counter(re.findall(r"\bD3D12_MESSAGE_ID_[A-Z0-9_]+\b",a.log.read_text(encoding="utf-8",errors="replace")))
+            out={"status":"PARSED","messages":[dict(name=n,count=c,value=names[n]["value"] if n in names else None,indexed=n in names) for n,c in sorted(counts.items())],"rootCause":"UNKNOWN","completeness":"UNVERIFIED"}
+        except OSError as e:out={"status":"INVALID","error":str(e)}
     elif a.cmd=="analyze-state":
         from queue_trace import analyze
         try: out=analyze(json.loads(a.trace.read_text(encoding="utf-8")))
@@ -59,13 +72,24 @@ def main():
         import hashlib
         try:
             blob=a.header.read_bytes()
-            h=hashlib.sha1(b"blob "+str(len(blob)).encode()+b"\\0"+blob).hexdigest()
+            h=hashlib.sha1(b"blob "+str(len(blob)).encode()+bytes([0])+blob).hexdigest()
             lines=blob.decode("utf-8-sig").splitlines()
             rows=read("registry/api-index.json")
             bad=[r["name"] for r in rows if not (0<r["line"]<=len(lines) and lines[r["line"]-1].strip()=="typedef interface {0} {0};".format(r["name"]))]
             ok=(not bad and h==read("registry/sources.lock.json")["header"]["blob"])
-            out={"status":"VALID" if ok else "INVALID","mismatched":bad,"blob":h,"declarations":len(rows)}
-        except (OSError,UnicodeError) as e: out={"status":"INVALID","error":str(e)}
+            for r in read("registry/feature-matrix.json"):
+                if r["field"] not in lines[r["line"]-1]: bad.append(r["id"])
+            for r in read("registry/shader-models.json"):
+                if not re.search(r["name"]+r"\s*=\s*"+hex(r["value"])+r"\b",lines[r["line"]-1]):bad.append(r["name"])
+            if a.layers:
+                data=a.layers.read_bytes()
+                b=hashlib.sha1(b"blob "+str(len(data)).encode()+bytes([0])+data).hexdigest()
+                if b!=read("registry/sources.lock.json")["layers"]["blob"]:bad.append("layers blob")
+                ll=data.decode("utf-8-sig").splitlines()
+                for r in read("registry/message-ids.json"):
+                    if r["line"]>len(ll) or not re.search(r["name"]+r"\s*=\s*"+str(r["value"])+r"\b",ll[r["line"]-1]):bad.append(r["name"])
+            out={"status":"VALID" if ok and not bad else "INVALID","mismatched":bad,"blob":h,"declarations":len(rows),"layersVerified":bool(a.layers and ok and not bad)}
+        except (OSError,IndexError,UnicodeError) as e: out={"status":"INVALID","error":str(e)}
     elif a.cmd=="route": out=route(a.query)
     elif a.cmd=="api": out=api(a.query)
     else: out={"platform":platform.system(),"python":platform.python_version(),"hardware":"NOT_RUN","warp":"NOT_RUN","native":"NOT_RUN" if platform.system()=="Windows" else "BLOCKED_WINDOWS_REQUIRED"}

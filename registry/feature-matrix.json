@@ -1,0 +1,37 @@
+[
+  {
+    "id": "EnhancedBarriers",
+    "query": "D3D12_FEATURE_D3D12_OPTIONS12",
+    "field": "EnhancedBarriersSupported",
+    "line": 2789,
+    "fallback": "Use legacy barriers; never convert layouts heuristically."
+  },
+  {
+    "id": "Raytracing",
+    "query": "D3D12_FEATURE_D3D12_OPTIONS5",
+    "field": "RaytracingTier",
+    "line": 2694,
+    "fallback": "Use raster/compute fallback."
+  },
+  {
+    "id": "MeshShader",
+    "query": "D3D12_FEATURE_D3D12_OPTIONS7",
+    "field": "MeshShaderTier",
+    "line": 2731,
+    "fallback": "Use vertex and pixel shaders."
+  },
+  {
+    "id": "WaveOps",
+    "query": "D3D12_FEATURE_D3D12_OPTIONS1",
+    "field": "WaveOps",
+    "line": 2478,
+    "fallback": "Use a non-wave shader variant."
+  },
+  {
+    "id": "ShaderModel",
+    "query": "D3D12_FEATURE_SHADER_MODEL",
+    "field": "HighestShaderModel",
+    "line": 2550,
+    "fallback": "Request a supported compiled target profile, not merely the enum."
+  }
+]

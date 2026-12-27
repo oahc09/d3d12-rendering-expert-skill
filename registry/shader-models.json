@@ -1,0 +1,57 @@
+[
+  {
+    "name": "D3D_SHADER_MODEL_5_1",
+    "value": 81,
+    "line": 2534
+  },
+  {
+    "name": "D3D_SHADER_MODEL_6_0",
+    "value": 96,
+    "line": 2535
+  },
+  {
+    "name": "D3D_SHADER_MODEL_6_1",
+    "value": 97,
+    "line": 2536
+  },
+  {
+    "name": "D3D_SHADER_MODEL_6_2",
+    "value": 98,
+    "line": 2537
+  },
+  {
+    "name": "D3D_SHADER_MODEL_6_3",
+    "value": 99,
+    "line": 2538
+  },
+  {
+    "name": "D3D_SHADER_MODEL_6_4",
+    "value": 100,
+    "line": 2539
+  },
+  {
+    "name": "D3D_SHADER_MODEL_6_5",
+    "value": 101,
+    "line": 2540
+  },
+  {
+    "name": "D3D_SHADER_MODEL_6_6",
+    "value": 102,
+    "line": 2541
+  },
+  {
+    "name": "D3D_SHADER_MODEL_6_7",
+    "value": 103,
+    "line": 2542
+  },
+  {
+    "name": "D3D_SHADER_MODEL_6_8",
+    "value": 104,
+    "line": 2543
+  },
+  {
+    "name": "D3D_SHADER_MODEL_6_9",
+    "value": 105,
+    "line": 2544
+  }
+]
