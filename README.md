@@ -16,3 +16,5 @@ python tools/d3d12.py doctor
 `feature EnhancedBarriers` 返回实际所需的功能查询与降级策略，不猜运行机器结果。`diagnose FILE` 解析带名字的 Debug Layer 消息，只汇总出现次数与已登记的官方编号，不从片段推断根因。完整验证两份上游头文件：`python tools/d3d12.py verify-header d3d12.h --layers d3d12sdklayers.h`。
 
 `shader-key BUILD.json` 对本地 HLSL、递归字面 `#include`、有序宏与编译选项生成稳定缓存键。该子集不解析宏展开的 include，遇到此类输入返回错误，而不是复用旧缓存。
+
+普通帧事件示例协议见 `schemas/frame.schema.json`。`rules/hard-rules.json` 的 `LOCAL-D3D-*` 是技能内部规则，不能当成 Microsoft 官方消息 ID。`schemas/receipt.schema.json` 将静态、CLI、Shader 编译、WARP 和硬件分别记录。

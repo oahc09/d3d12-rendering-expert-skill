@@ -39,6 +39,10 @@ def validate():
     if read("manifest.json")["name"] not in skill: errors.append("manifest")
     if not re.fullmatch(r"[0-9a-f]{40}",source["commit"]) or source["commit"] not in source["url"] or not re.fullmatch(r"[0-9a-f]{40}",source["blob"]): errors.append("source pin")
     if len(set(r["name"] for r in rows))!=len(rows) or not all(isinstance(r["line"],int) and r["line"]>0 for r in rows): errors.append("index")
+    rules=read("rules/hard-rules.json")
+    if len(rules)!=len({r["id"] for r in rules}) or any(not r["id"].startswith("LOCAL-") or not r.get("source","").startswith("https://learn.microsoft.com/") for r in rules):errors.append("rule ID/source")
+    messages=read("registry/message-ids.json")
+    if len(messages)!=len({r["name"] for r in messages}) or any(not r["name"].startswith("D3D12_MESSAGE_ID_") or type(r.get("value"))!=int for r in messages):errors.append("official messages")
     return {"status":"INVALID" if errors else "VALID","errors":errors,"indexedDeclarations":len(rows)}
 def main():
     p=argparse.ArgumentParser()
@@ -82,6 +86,8 @@ def main():
             rows=read("registry/api-index.json")
             bad=[r["name"] for r in rows if not (0<r["line"]<=len(lines) and lines[r["line"]-1].strip()=="typedef interface {0} {0};".format(r["name"]))]
             ok=(not bad and h==read("registry/sources.lock.json")["header"]["blob"])
+            for r in rows:
+                if "base" in r and not re.search(re.escape(r["name"])+r"\s*:\s*public\s+"+re.escape(r["base"])+r"\b",lines[r["definitionLine"]-1]):bad.append(r["name"]+" base")
             for r in read("registry/feature-matrix.json"):
                 if r["field"] not in lines[r["line"]-1]: bad.append(r["id"])
             for r in read("registry/shader-models.json"):

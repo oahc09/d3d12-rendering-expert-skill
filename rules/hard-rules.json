@@ -1,0 +1,20 @@
+[
+  {
+    "id": "LOCAL-D3D-001",
+    "statement": "Only reuse an allocator after its corresponding GPU work completes.",
+    "source": "https://learn.microsoft.com/en-us/windows/win32/direct3d12/recording-command-lists-and-bundles",
+    "scope": "Correctness; queue synchronization alone is not a completed fence."
+  },
+  {
+    "id": "LOCAL-D3D-002",
+    "statement": "Cross-queue consumers need an execution dependency; a resource transition is not a queue wait.",
+    "source": "https://learn.microsoft.com/en-us/windows/win32/direct3d12/user-mode-heap-synchronization",
+    "scope": "Direct/compute/copy queues; fence values belong to a specific fence."
+  },
+  {
+    "id": "LOCAL-D3D-003",
+    "statement": "Check optional D3D12 features on the actual device.",
+    "source": "https://learn.microsoft.com/en-us/windows/win32/api/d3d12/nf-d3d12-id3d12device-checkfeaturesupport",
+    "scope": "Headers and DXIL do not prove runtime capability."
+  }
+]
