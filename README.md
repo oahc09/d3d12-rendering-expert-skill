@@ -24,3 +24,7 @@ python tools/d3d12.py doctor
 `render-graph GRAPH.json` 对显式资源版本做依赖排序、剔除无用 Pass、保留副作用、列出跨队列交接；不自动启用别名。`lifetime TRACE.json` 仅在对象所有已登记的最后使用 Fence 都证实完成时返回 RETIRED，证据不全时返回 UNKNOWN。
 
 当前阶段请看 [验收边界](docs/status.md)。
+
+`study mini|memory|nvrhi|diligent|forge|wicked` 定位六个成熟项目的源码切片，返回锁定 commit、文件、行号和许可信息。[源码解读](references/27_engine_studies/README.md) 将直接观察、适用限制和需要复验的部分分开。
+
+`trace-barriers TRACE.json` 按资源与显式子资源编号重放转换。Legacy 支持分离 BEGIN/END；Enhanced 只跟踪布局连续性，不把 Sync/Access 视为持久状态。原生 Enhanced SYNC_SPLIT 在本版报告 UNKNOWN。输出 CONSISTENT 只代表已声明前后状态吻合，不验证组合是否合法，也不推断隐式提升/衰减或缺失的初始状态。

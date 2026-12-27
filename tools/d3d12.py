@@ -47,13 +47,13 @@ def validate():
 def main():
     p=argparse.ArgumentParser()
     commands=p.add_subparsers(dest="cmd",required=True)
-    for cmd in ("route","api","feature"):
+    for cmd in ("route","api","feature","study"):
         commands.add_parser(cmd).add_argument("query")
     commands.add_parser("analyze-state").add_argument("trace",type=Path)
     v=commands.add_parser("verify-header")
     v.add_argument("header",type=Path)
     v.add_argument("--layers",type=Path)
-    for cmd in ("advise","compare-perf","render-graph","lifetime"):
+    for cmd in ("advise","compare-perf","render-graph","lifetime","trace-barriers"):
         commands.add_parser(cmd).add_argument("input",type=Path)
     commands.add_parser("shader-key").add_argument("spec",type=Path)
     commands.add_parser("diagnose").add_argument("log",type=Path)
@@ -61,19 +61,23 @@ def main():
         commands.add_parser(cmd)
     a=p.parse_args()
     if a.cmd=="validate": out=validate()
-    elif a.cmd in ("advise","compare-perf","render-graph","lifetime"):
+    elif a.cmd in ("advise","compare-perf","render-graph","lifetime","trace-barriers"):
         from advisor import advise
         from perf_review import review
         from resource_plan import compile_graph,retirement
+        from state_models import replay
         try:
             data=json.loads(a.input.read_text(encoding="utf-8"))
             if not isinstance(data,dict):raise ValueError("expected object")
-            out=advise(data,read("registry/feature-matrix.json")) if a.cmd=="advise" else {"compare-perf":review,"render-graph":compile_graph,"lifetime":retirement}[a.cmd](data)
+            out=advise(data,read("registry/feature-matrix.json")) if a.cmd=="advise" else {"compare-perf":review,"render-graph":compile_graph,"lifetime":retirement,"trace-barriers":replay}[a.cmd](data)
         except (ValueError,OSError) as e:out={"status":"INVALID","error":str(e)}
     elif a.cmd=="shader-key":
         from shader_key import key
         try:out=key(json.loads(a.spec.read_text(encoding="utf-8")),a.spec.parent)
         except (ValueError,OSError) as e:out={"status":"INVALID","error":str(e)}
+    elif a.cmd=="study":
+        row=next((x for x in read("registry/engine-studies.lock.json") if x["id"]==a.query.casefold()),None)
+        out=dict(row,status="SOURCE_LOCATED",guide="references/27_engine_studies/README.md") if row else {"status":"UNKNOWN","study":a.query}
     elif a.cmd=="feature":
         row=next((x for x in read("registry/feature-matrix.json") if x["id"].casefold()==a.query.casefold()),None)
         out=dict(row,status="QUERY_REQUIRED",runtimeSupport="UNKNOWN",source=read("registry/sources.lock.json")["header"]["url"]+"#L"+str(row["line"])) if row else {"status":"UNKNOWN","feature":a.query}
