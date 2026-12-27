@@ -28,5 +28,13 @@
     "blob": "8d96be6b13589fc0ece930cef9a17d10acfd2a49",
     "license": "MIT",
     "url": "https://github.com/microsoft/DirectX-Headers/blob/48a762973271c5a75869946bf1fdbc489a628a5c/include/directx/d3d12sdklayers.h"
+  },
+  "dxc": {
+    "repo": "microsoft/DirectXShaderCompiler",
+    "tag": "v1.8.2407",
+    "testedArtifact": "linux_dxc_2024_07_31.x86_64.tar.gz",
+    "url": "https://github.com/microsoft/DirectXShaderCompiler/releases/download/v1.8.2407/linux_dxc_2024_07_31.x86_64.tar.gz",
+    "downloadedSha256": "b58725ac191df0686994fb9d54d27ee8dd3f180b023d562733112a499ea1195c",
+    "target": "Linux x86-64 standalone DXIL compilation; not Windows native acceptance"
   }
 }

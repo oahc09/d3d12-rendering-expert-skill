@@ -49,11 +49,16 @@ def main():
     v=commands.add_parser("verify-header")
     v.add_argument("header",type=Path)
     v.add_argument("--layers",type=Path)
+    commands.add_parser("shader-key").add_argument("spec",type=Path)
     commands.add_parser("diagnose").add_argument("log",type=Path)
     for cmd in ("validate","doctor"):
         commands.add_parser(cmd)
     a=p.parse_args()
     if a.cmd=="validate": out=validate()
+    elif a.cmd=="shader-key":
+        from shader_key import key
+        try:out=key(json.loads(a.spec.read_text(encoding="utf-8")),a.spec.parent)
+        except (ValueError,OSError) as e:out={"status":"INVALID","error":str(e)}
     elif a.cmd=="feature":
         row=next((x for x in read("registry/feature-matrix.json") if x["id"].casefold()==a.query.casefold()),None)
         out=dict(row,status="QUERY_REQUIRED",runtimeSupport="UNKNOWN",source=read("registry/sources.lock.json")["header"]["url"]+"#L"+str(row["line"])) if row else {"status":"UNKNOWN","feature":a.query}
