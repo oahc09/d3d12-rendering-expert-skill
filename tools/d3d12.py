@@ -45,10 +45,27 @@ def main():
     commands=p.add_subparsers(dest="cmd",required=True)
     for cmd in ("route","api"):
         commands.add_parser(cmd).add_argument("query")
+    commands.add_parser("analyze-state").add_argument("trace",type=Path)
+    commands.add_parser("verify-header").add_argument("header",type=Path)
     for cmd in ("validate","doctor"):
         commands.add_parser(cmd)
     a=p.parse_args()
     if a.cmd=="validate": out=validate()
+    elif a.cmd=="analyze-state":
+        from queue_trace import analyze
+        try: out=analyze(json.loads(a.trace.read_text(encoding="utf-8")))
+        except (ValueError,OSError) as e: out={"status":"INVALID","error":str(e)}
+    elif a.cmd=="verify-header":
+        import hashlib
+        try:
+            blob=a.header.read_bytes()
+            h=hashlib.sha1(b"blob "+str(len(blob)).encode()+b"\\0"+blob).hexdigest()
+            lines=blob.decode("utf-8-sig").splitlines()
+            rows=read("registry/api-index.json")
+            bad=[r["name"] for r in rows if not (0<r["line"]<=len(lines) and lines[r["line"]-1].strip()=="typedef interface {0} {0};".format(r["name"]))]
+            ok=(not bad and h==read("registry/sources.lock.json")["header"]["blob"])
+            out={"status":"VALID" if ok else "INVALID","mismatched":bad,"blob":h,"declarations":len(rows)}
+        except (OSError,UnicodeError) as e: out={"status":"INVALID","error":str(e)}
     elif a.cmd=="route": out=route(a.query)
     elif a.cmd=="api": out=api(a.query)
     else: out={"platform":platform.system(),"python":platform.python_version(),"hardware":"NOT_RUN","warp":"NOT_RUN","native":"NOT_RUN" if platform.system()=="Windows" else "BLOCKED_WINDOWS_REQUIRED"}

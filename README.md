@@ -10,3 +10,5 @@ python tools/d3d12.py doctor
 ```
 
 八类路由、锁定来源及独立回归分别见 `registry/` 和[测试仓](https://github.com/oahc09/d3d12-rendering-expert-skill-tests)。
+
+`analyze-state TRACE.json` 离线检查显式逻辑资源的跨队列顺序（单调单生产者 Fence、同队列执行顺序、传递依赖）；不推断子资源状态、硬件执行或同步开销。`verify-header /path/to/d3d12.h` 可对已下载的锁定源文件逐条复核声明及 Git blob。两个命令均不联网。
