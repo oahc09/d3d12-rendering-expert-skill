@@ -18,3 +18,9 @@ python tools/d3d12.py doctor
 `shader-key BUILD.json` 对本地 HLSL、递归字面 `#include`、有序宏与编译选项生成稳定缓存键。该子集不解析宏展开的 include，遇到此类输入返回错误，而不是复用旧缓存。
 
 普通帧事件示例协议见 `schemas/frame.schema.json`。`rules/hard-rules.json` 的 `LOCAL-D3D-*` 是技能内部规则，不能当成 Microsoft 官方消息 ID。`schemas/receipt.schema.json` 将静态、CLI、Shader 编译、WARP 和硬件分别记录。
+
+`advise profile.json` 只根据调用者记录的 `CheckFeatureSupport` 查询结果区分 SUPPORTED / UNSUPPORTED / UNKNOWN。`compare-perf pairs.json` 要求匹配场景、分辨率、画质、队列时钟、运行时、驱动、构建和双向顺序；仅返回描述性配对比，不凭夹具宣称优化成功。
+
+`render-graph GRAPH.json` 对显式资源版本做依赖排序、剔除无用 Pass、保留副作用、列出跨队列交接；不自动启用别名。`lifetime TRACE.json` 仅在对象所有已登记的最后使用 Fence 都证实完成时返回 RETIRED，证据不全时返回 UNKNOWN。
+
+当前阶段请看 [验收边界](docs/status.md)。

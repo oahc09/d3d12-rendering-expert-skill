@@ -53,12 +53,23 @@ def main():
     v=commands.add_parser("verify-header")
     v.add_argument("header",type=Path)
     v.add_argument("--layers",type=Path)
+    for cmd in ("advise","compare-perf","render-graph","lifetime"):
+        commands.add_parser(cmd).add_argument("input",type=Path)
     commands.add_parser("shader-key").add_argument("spec",type=Path)
     commands.add_parser("diagnose").add_argument("log",type=Path)
     for cmd in ("validate","doctor"):
         commands.add_parser(cmd)
     a=p.parse_args()
     if a.cmd=="validate": out=validate()
+    elif a.cmd in ("advise","compare-perf","render-graph","lifetime"):
+        from advisor import advise
+        from perf_review import review
+        from resource_plan import compile_graph,retirement
+        try:
+            data=json.loads(a.input.read_text(encoding="utf-8"))
+            if not isinstance(data,dict):raise ValueError("expected object")
+            out=advise(data,read("registry/feature-matrix.json")) if a.cmd=="advise" else {"compare-perf":review,"render-graph":compile_graph,"lifetime":retirement}[a.cmd](data)
+        except (ValueError,OSError) as e:out={"status":"INVALID","error":str(e)}
     elif a.cmd=="shader-key":
         from shader_key import key
         try:out=key(json.loads(a.spec.read_text(encoding="utf-8")),a.spec.parent)
