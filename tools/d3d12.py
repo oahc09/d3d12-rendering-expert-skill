@@ -86,7 +86,16 @@ def main():
         names={r["name"]:r for r in read("registry/message-ids.json")}
         try:
             counts=Counter(re.findall(r"\bD3D12_MESSAGE_ID_[A-Z0-9_]+\b",a.log.read_text(encoding="utf-8",errors="replace")))
-            out={"status":"PARSED","messages":[dict(name=n,count=c,value=names[n]["value"] if n in names else None,indexed=n in names) for n,c in sorted(counts.items())],"rootCause":"UNKNOWN","completeness":"UNVERIFIED"}
+            hints = read("registry/spec-message-hints.json")
+            messages = []
+            # Counter preserves first appearance in the capture; do not sort by ID.
+            for name, count in counts.items():
+                row = {"name": name, "count": count, "indexed": name in names,
+                       "value": names[name]["value"] if name in names else None}
+                if name in hints["messages"]:
+                    row["specHint"] = hints["messages"][name]
+                messages.append(row)
+            out={"status":"PARSED","messages":messages,"rootCause":"UNKNOWN","completeness":"UNVERIFIED"}
         except OSError as e:out={"status":"INVALID","error":str(e)}
     elif a.cmd=="analyze-state":
         from queue_trace import analyze
