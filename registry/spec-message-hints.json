@@ -1,0 +1,8 @@
+{
+  "source": "https://github.com/microsoft/DirectX-Specs/blob/543cd41ff7da48db74c22e711fd391af0c589957/d3d/FeatureRestriction.md#error-handling",
+  "messages": {
+    "D3D12_MESSAGE_ID_FEATURE_RESTRICTION_INVALID": {"severity": "ERROR", "meaning": "INVALID_INPUT"},
+    "D3D12_MESSAGE_ID_FEATURE_RESTRICTION_NOT_APPLIED": {"severity": "ERROR", "meaning": "RESTRICTION_NOT_APPLIED"},
+    "D3D12_MESSAGE_ID_FEATURE_RESTRICTION_ABOVE_NATIVE": {"severity": "WARNING", "meaning": "NATIVE_VALUE_RETAINED"}
+  }
+}

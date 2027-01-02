@@ -28,3 +28,5 @@ python tools/d3d12.py doctor
 `study mini|memory|nvrhi|diligent|forge|wicked` 定位六个成熟项目的源码切片，返回锁定 commit、文件、行号和许可信息。[源码解读](references/27_engine_studies/README.md) 将直接观察、适用限制和需要复验的部分分开。
 
 `trace-barriers TRACE.json` 按资源与显式子资源编号重放转换。Legacy 支持分离 BEGIN/END；Enhanced 只跟踪布局连续性，不把 Sync/Access 视为持久状态。原生 Enhanced SYNC_SPLIT 在本版报告 UNKNOWN。输出 CONSISTENT 只代表已声明前后状态吻合，不验证组合是否合法，也不推断隐式提升/衰减或缺失的初始状态。
+
+受限制的测试设备与原生能力不可混用：`advise` 分开报告当前设备查询及其能否代表未受限设备；`diagnose` 按日志首次出现顺序汇总符号，将规范提示与已锁定 SDK 的编号分开。[采集格式、案例及规范依据](references/28_integration_pack/WORKFLOW.md#能力受限的设备不要把测试配置当机器配置)。

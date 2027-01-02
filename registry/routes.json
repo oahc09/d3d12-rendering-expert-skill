@@ -15,7 +15,10 @@
       "flicker",
       "black",
       "debug",
-      "diagnose"
+      "diagnose",
+      "infoqueue",
+      "d3d12_message_id_",
+      "dxgi_error_unsupported"
     ],
     "guidance": "先确认帧是否提交、队列是否能前进，再定位错误。保留首条有效消息和提交范围；DRED 的最后一条记录不是根因。",
     "anchor": "diagnosis"
@@ -70,7 +73,10 @@
       "interface",
       "接口",
       "id3d12",
-      "enum"
+      "enum",
+      "feature restriction",
+      "featurerestriction",
+      "受限设备"
     ],
     "guidance": "查询固定版本头文件中的精确符号。声明存在不代表运行机器支持，应在原生设备查询对应功能。",
     "anchor": "api"
